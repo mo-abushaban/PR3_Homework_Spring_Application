@@ -1,0 +1,16 @@
+type Student {
+    id: ID!
+    name: String!
+    major: String!
+    grade: Float
+}
+
+type Query {
+    students: [Student!]!
+    byMajor(major: String!): [Student!]!
+    excellent(min: Float = 90): [Student!]!
+}
+
+type Mutation {
+    createStudent(name: String!, major: String!, grade: Float): Student!
+}

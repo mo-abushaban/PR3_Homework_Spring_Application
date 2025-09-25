@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS students (
+    id     INT PRIMARY KEY,
+    name   VARCHAR(100) NOT NULL,
+    major  VARCHAR(100) NOT NULL,
+    grade  DOUBLE
+);
+
+ALTER TABLE students
+    MODIFY COLUMN id BIGINT NOT NULL AUTO_INCREMENT;

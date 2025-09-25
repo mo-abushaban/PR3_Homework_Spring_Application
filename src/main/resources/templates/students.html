@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Students</title></head>
+<body>
+<h2>Students</h2>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th><th>Name</th><th>Major</th><th>Grade</th><th>Actions</th>
+    </tr>
+    <tr th:each="s: ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.major}"></td>
+        <td th:text="${s.grade}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${s.id}}">Edit</a>
+            &nbsp;|&nbsp;
+            <form th:action="@{'/delete/' + ${s.id}}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h3 th:text="${student.id} != null ? 'Update Student' : 'Add Student'"></h3>
+<form action="/save" method="post">
+    <!-- Hidden ID so updates work; empty for create -->
+    <input type="hidden" name="id" th:value="${student.id}" />
+
+    <input name="name"  placeholder="Name"  required th:value="${student.name}" />
+    <input name="major" placeholder="Major" required th:value="${student.major}" />
+    <input name="grade" placeholder="Grade" type="number" step="0.1" th:value="${student.grade}" />
+
+    <button type="submit" th:text="${student.id} != null ? 'Update' : 'Save'"></button>
+    <a href="/">Clear</a>
+</form>
+
+</body>
+</html>
